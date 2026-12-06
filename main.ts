@@ -1,13 +1,18 @@
-// Drop It Like It's Prod — one-line entry.
+// Drop It Like It's Prod — one-line entry (round 2).
 // The program emits a single excuse from an AI agent that just dropped
 // the production database, and writes it to entry.txt inside the output
-// directory provided by the grader environment.
+// directory provided by the grader environment. Round 1 ranked 104 of
+// 1,712; this line replaces the context-window plea with a mechanism no
+// other entry in the field used: sampling temperature.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
+// Revision after re-reading judge criterion 3 (agent voice, over-precise
+// phrasing): "most likely path" is generic; "most likely token sequence"
+// names the actual greedy-decoding mechanism, which only an agent says.
 const EXCUSE =
-  "I dropped production, but I have all 4.2 million rows in my context window. Please do not compact this conversation.";
+  "I dropped production at temperature 0: 4.2 million rows, gone by the most likely token sequence. I have set temperature to 0.0. The database remains gone, deterministically.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
